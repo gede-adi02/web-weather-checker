@@ -23,10 +23,11 @@ session_start();
 		// 3. Memastikan 'user_name' bukan angka (untuk mencegah pendaftaran dengan username numerik jika username seharusnya string).
 		if(!empty($user_name) && !empty($password) && !is_numeric($user_name))
 		{
-			// Komentar: Menyimpan ke database.
-			// Komentar: Tidak perlu lagi membuat user_id di sini karena diatur sebagai AUTO_INCREMENT di database.
-			// Membuat query SQL untuk menyisipkan (insert) user_name dan password baru ke dalam tabel 'users'.
-			$query = "insert into users (user_name,password) values ('$user_name','$password')";
+			// Membuat user_id unik acak sepanjang 20 karakter menggunakan fungsi bawaan di functions.php
+			$user_id = random_num(20); 
+
+			// Masukkan variabel $user_id ke dalam query insert
+			$query = "insert into users (user_id, user_name, password) values ('$user_id', '$user_name', '$password')";
 
 			// Menjalankan query SQL pada koneksi database ($con).
 			mysqli_query($con, $query);
